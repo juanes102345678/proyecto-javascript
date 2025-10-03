@@ -1,7 +1,7 @@
 var imagenes = new Array(
-    "img/Porsche_911_Gray.jpg",
-    "img/Porsche_911_Black.jpg",
-    "img/Porsche_911_white.jpg"
+    "img/pibe_valderrama.jpg",
+    "img/Falcao.jpg",
+    "img/James_rodriguez.jpg"
 );
 
 var posicion = 0;
@@ -16,24 +16,24 @@ function mostrarImagen() {
 }
 
 function Izquierda() {
-    posicion--;
-    if (posicion < 0) {
-        posicion = imagenes.length - 1;
-    }
+    stopAutoplay(); 
+    posicion = (posicion - 1 + imagenes.length) % imagenes.length;
     mostrarImagen();
+    startAutoplay(4000);
 }
 
 function Derecha() {
-    posicion++; 
-    if (posicion >= imagenes.length) {  
-        posicion = 0;
-    }
+    stopAutoplay(); 
+    posicion = (posicion + 1) % imagenes.length;
     mostrarImagen();
+    startAutoplay(4000); 
 }
 
 function irA(n) {
+    stopAutoplay();   // ✅ detener autoplay al pulsar barra
     posicion = n;
     mostrarImagen();
+    startAutoplay(4000); // ✅ reactivar autoplay
 }
 
 let autoplayInterval = null;
@@ -46,4 +46,4 @@ function stopAutoplay() {
 }
 
 mostrarImagen();
-startAutoplay(3000);
+startAutoplay(4000);

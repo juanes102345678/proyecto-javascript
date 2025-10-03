@@ -1,11 +1,19 @@
+body {
+    background: linear-gradient(180deg, #000000, #1a1a1a);
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
 .Contenedor {
     width: 90%;
-    height: 400px;
+    height: 500px;
     margin: 20px auto;
     border-radius: 15px;
     overflow: hidden;
     position: relative;
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.6);
+    background-color: black;
 }
 
 .img {
@@ -13,9 +21,11 @@
     height: 100%;
     margin: 0;
     padding: 0;
-    background-size: cover;
-    background-position: center;
+    background-size: contain;      /* 🔥 se asegura que la imagen encaje */
+    background-repeat: no-repeat;  /* evita que se repita */
+    background-position: center;   /* centra la imagen */
     transition: background-image 1s ease-in-out;
+    background-color: black;       /* relleno negro para las franjas */
 }
 
 .Izquierda, .Derecha {
